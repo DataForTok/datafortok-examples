@@ -1,0 +1,14 @@
+{
+  "name": "datafortok-examples-node",
+  "private": true,
+  "description": "DataForTok TikTok data API examples for Node.js (no dependencies)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "profile": "node get-profile.mjs",
+    "video": "node get-video.mjs"
+  },
+  "license": "MIT"
+}
