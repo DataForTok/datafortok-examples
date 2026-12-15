@@ -18,7 +18,7 @@
 |---|---|
 | `POST /v1/tiktok/profile` `{"username"}` | followers, following, total likes, video count, verified, private, bio, avatar, user id |
 | `POST /v1/tiktok/video` `{"url"}` | plays, likes, comments, shares, saves, caption, author, duration, sound, hashtags, mentions, location, cover and media URLs |
-| `POST /v1/tiktok/comments`, `/v1/tiktok/search`, `/v1/tiktok/profile-videos` | **not live yet**: these return `endpoint_not_enabled` (free) until they launch; [request early access](https://datafortok.com/request-access) |
+| `POST /v1/tiktok/comments`, `/v1/tiktok/search`, `/v1/tiktok/profile-videos` | **not live yet**: these return `endpoint_not_enabled` (free) until they launch |
 
 ## Quick start
 
