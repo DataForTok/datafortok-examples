@@ -3,7 +3,7 @@
 // The client is not on npm yet: datafortok.com serves it, and the address changes with each
 // version, so copy the current one from https://datafortok.com/docs/typescript-client.
 //
-//   npm install https://datafortok.com/downloads/datafortok-client-0.4.0.tgz
+//   npm install @datafortok/client
 //   export DATAFORTOK_API_KEY=sk_live_...        # or a free sk_test_... key for sample data
 //   node official-client.mjs tiktok
 

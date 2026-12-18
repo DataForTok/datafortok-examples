@@ -3,7 +3,7 @@
 The client is not on PyPI yet: datafortok.com serves it, and the address changes with each
 version, so copy the current one from https://datafortok.com/docs/python-client.
 
-    pip install https://datafortok.com/downloads/datafortok-0.4.0-py3-none-any.whl
+    pip install datafortok
     export DATAFORTOK_API_KEY=sk_live_...        # or a free sk_test_... key for sample data
     export DATAFORTOK_BASE_URL=https://api.datafortok.com
     python official_client.py tiktok

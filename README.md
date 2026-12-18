@@ -48,13 +48,13 @@ All examples read the key from `DATAFORTOK_API_KEY`. With a `sk_test_` key they 
 
 ## Official clients
 
-DataForTok has official clients for Python and TypeScript/JavaScript. They are not on PyPI or npm yet: datafortok.com serves them, and the address changes with each version, so copy the current one from the [Python client](https://datafortok.com/docs/python-client) and [TypeScript client](https://datafortok.com/docs/typescript-client) docs.
+DataForTok has official clients for Python ([`datafortok` on PyPI](https://pypi.org/project/datafortok/)) and TypeScript/JavaScript ([`@datafortok/client` on npm](https://www.npmjs.com/package/@datafortok/client)). Docs: [Python client](https://datafortok.com/docs/python-client), [TypeScript client](https://datafortok.com/docs/typescript-client).
 
 ```bash
 # Python 3.11+, standard library only
-pip install https://datafortok.com/downloads/datafortok-0.4.0-py3-none-any.whl
+pip install datafortok
 # Node 20.3+, no dependencies
-npm install https://datafortok.com/downloads/datafortok-client-0.4.0.tgz
+npm install @datafortok/client
 ```
 
 ```python
