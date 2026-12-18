@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/datafortok/datafortok-examples",
+  "public_key": "pk_yxBFYLuGoIWoB0UZ6sWUB",
+  "projectTitle": "DataForTok examples",
+  "description": "Runnable examples for DataForTok, the TikTok data API built for AI agents: public TikTok profiles and videos as JSON from Python, Node, curl, MCP and Google ADK. No TikTok login, pay per result.",
+  "rules": [
+    "Send the API key as `Authorization: Bearer <key>`; read it from DATAFORTOK_API_KEY.",
+    "Use `?wait=true` to get results in the same response; on 202 poll `GET /v1/jobs/{id}`.",
+    "Each result costs 4 credits; failed jobs cost nothing.",
+    "Use the official clients: `datafortok` on PyPI and `@datafortok/client` on npm."
+  ]
+}
