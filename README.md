@@ -41,6 +41,7 @@ curl -X POST "https://api.datafortok.com/v1/tiktok/profile?wait=true" \
 | [`curl/`](curl) | `profile.sh`, `video.sh`, `poll-job.sh`, `account.sh` | `./curl/profile.sh tiktok` |
 | [`notebooks/`](notebooks) | Jupyter notebook: profiles and videos into pandas, engagement rates, CSV | open in Jupyter or Colab |
 | [`mcp/`](mcp) | MCP setup for Claude Code, Grok Build (Cursor), VS Code and Codex, plus prompts to try | — |
+| [`adk/`](adk) | A Google ADK agent on the DataForTok MCP server, plus `check_toolset.py` to test the connection without a model | `pip install -r adk/requirements.txt` then `python adk/check_toolset.py` |
 | [`guides/tiktokapi-not-working.md`](guides/tiktokapi-not-working.md) | Fixes for the open-source TikTokApi library, and the same calls with DataForTok | — |
 
 All examples read the key from `DATAFORTOK_API_KEY`. With a `sk_test_` key they run for free on sample data.
