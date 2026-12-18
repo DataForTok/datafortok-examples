@@ -3,7 +3,7 @@
   "url": "https://context7.com/datafortok/datafortok-examples",
   "public_key": "pk_yxBFYLuGoIWoB0UZ6sWUB",
   "projectTitle": "DataForTok examples",
-  "description": "Runnable examples for DataForTok, the TikTok data API built for AI agents: public TikTok profiles and videos as JSON from Python, Node, curl, MCP and Google ADK. No TikTok login, pay per result.",
+  "description": "TikTok API examples for DataForTok (datafortok.com), the TikTok data API for AI agents: fetch public TikTok profiles and videos as JSON from Python, Node.js, curl, MCP and Google ADK. No TikTok login, pay per result.",
   "rules": [
     "Send the API key as `Authorization: Bearer <key>`; read it from DATAFORTOK_API_KEY.",
     "Use `?wait=true` to get results in the same response; on 202 poll `GET /v1/jobs/{id}`.",

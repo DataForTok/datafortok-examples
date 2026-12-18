@@ -1,6 +1,6 @@
 # DataForTok examples: TikTok profile and video data in Python, Node.js, curl and MCP
 
-**DataForTok is the TikTok data API built for AI agents: public data only, no TikTok login, pay per result.** This repository has small, runnable examples for its REST API and its remote MCP server.
+**[DataForTok](https://datafortok.com) is the TikTok data API built for AI agents: public data only, no TikTok login, pay per result.** This repository has small, runnable examples for its REST API and its remote MCP server.
 
 > DataForTok is an independent API for public TikTok data. It is not affiliated with TikTok or ByteDance, and not affiliated with DataForSEO.
 
