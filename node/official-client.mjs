@@ -20,7 +20,7 @@ try {
   // 429/5xx with the same Idempotency-Key, so a retry is never charged twice.
   const job = await api.run("tiktokProfile", { username });
   if (job.unavailable) {
-    // not_found or private: a finished lookup, charged as one result
+    // not_found or private: a finished lookup, free
     console.log(`@${username}: ${job.unavailable.reason}`);
   } else {
     const p = job.results[0];

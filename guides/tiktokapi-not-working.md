@@ -41,7 +41,7 @@ Options include Apify actors, ScrapeCreators, EnsembleData, TikAPI, Bright Data 
 
 ## The same two calls with DataForTok
 
-DataForTok is a TikTok data API built for AI agents: public data only, no TikTok login, pay per result. It returns public TikTok data as JSON from five endpoints: profiles, videos, comments, keyword search and a profile's videos. This guide uses **profiles** and **videos**. No browser, no `ms_token`, no proxy on your side.
+DataForTok is a TikTok data API for AI agents: public data only, no TikTok login, pay per result. It returns public TikTok profiles, profile videos and videos as JSON. This guide uses **profiles** and **videos**. No browser, no `ms_token`, no proxy on your side.
 
 TikTokApi (async, needs Playwright and an `ms_token`):
 
@@ -93,9 +93,9 @@ print(video_job["results"][0]["stats"])  # plays, likes, comments, shares, saves
 
 ### Cost and limits
 
-- 4 credits per profile or video, 1 credit per item of a list (comments, search results, a profile's videos); a new account gets 400 free credits (100 profiles or videos) once the email is confirmed, no card. Credits never expire.
-- Credit packs: $10 for 20,000 credits ($2.00 per 1,000 profiles or videos), $80 for 200,000 ($1.60 per 1,000), $600 for 2,000,000 ($1.20 per 1,000); list items cost $0.50, $0.40 and $0.30 per 1,000. Prices checked 2026-12-19.
-- Failed jobs cost nothing. A username or video TikTok has no data for (deleted, banned, private video) succeeds with no results and is charged as one result.
+- 2 credits per profile or video, 1 credit per video of a profile's video list; a new account gets 200 free credits (100 profiles or videos) once the email is confirmed, no card. Credits never expire.
+- Credit packs: $10 for 20,000 credits ($1.00 per 1,000 profiles or videos), $80 for 200,000 ($0.80 per 1,000), $600 for 2,000,000 ($0.60 per 1,000); profile videos cost $0.50, $0.40 and $0.30 per 1,000 videos. Prices checked 2026-12-19.
+- Failed jobs cost nothing. A username or video TikTok has no data for (deleted, banned, private video) succeeds with no results and is free.
 - Free `sk_test_` sandbox keys return sample data, so you can build and test without spending credits.
 
 Docs: https://datafortok.com/docs · Profile: https://datafortok.com/docs/tiktok-profile · Video: https://datafortok.com/docs/tiktok-video

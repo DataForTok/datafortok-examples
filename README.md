@@ -1,6 +1,6 @@
 # DataForTok examples: TikTok profile and video data in Python, Node.js, curl and MCP
 
-**[DataForTok](https://datafortok.com) is the TikTok data API built for AI agents: public data only, no TikTok login, pay per result.** This repository has small, runnable examples for its REST API and its remote MCP server.
+**[DataForTok](https://datafortok.com): public TikTok data for AI agents, with a spending cap you can set on every key and a reason for every empty result.** This repository has small, runnable examples for its REST API and its remote MCP server.
 
 > DataForTok is an independent API for public TikTok data. It is not affiliated with TikTok or ByteDance, and not affiliated with DataForSEO.
 
@@ -10,7 +10,7 @@
 | MCP server | `https://api.datafortok.com/mcp` (Streamable HTTP) |
 | Auth | `Authorization: Bearer <API key>` |
 | Docs | https://datafortok.com/docs · [llms.txt](https://datafortok.com/llms.txt) · [OpenAPI](https://datafortok.com/openapi.json) |
-| Free start | 400 credits (100 results) once your email is confirmed, no card · free `sk_test_` sandbox keys return sample data |
+| Free start | 200 credits (100 results) once your email is confirmed, no card · free `sk_test_` sandbox keys return sample data |
 
 ## What you can fetch
 
@@ -18,7 +18,8 @@
 |---|---|
 | `POST /v1/tiktok/profile` `{"username"}` | followers, following, total likes, video count, verified, private, bio, avatar, user id |
 | `POST /v1/tiktok/video` `{"url"}` | plays, likes, comments, shares, saves, caption, author, duration, sound, hashtags, mentions, location, cover and media URLs |
-| `POST /v1/tiktok/comments`, `/v1/tiktok/search`, `/v1/tiktok/profile-videos` | **not live yet**: these return `endpoint_not_enabled` (free) until they launch |
+| `POST /v1/tiktok/profile-videos` `{"username", "limit"}` | a user's public videos, newest first, each with the same fields as a video; pinned videos marked `pinned: true` where their date puts them. `limit` 1–100 (default 20); `nextCursor` pages back through the whole profile |
+| `POST /v1/tiktok/comments`, `/v1/tiktok/search` | **coming soon**: with a live key these return `endpoint_not_enabled` (free) until they launch |
 
 ## Quick start
 
@@ -90,7 +91,7 @@ A finished profile job (`200`):
   "error": null,
   "unavailable": null,
   "resultCount": 1,
-  "creditsCharged": 4,
+  "creditsCharged": 2,
   "results": [
     {
       "username": "cedar.and.clay",
@@ -114,14 +115,14 @@ A finished profile job (`200`):
 
 ## Pricing and behaviour
 
-- **4 credits per profile or video**; the list endpoints, once live, cost **1 credit per item**. Packs: $10 / 20,000 credits ($2.00 per 1,000 profiles or videos), $80 / 200,000 ($1.60 per 1,000), $600 / 2,000,000 ($1.20 per 1,000); list items $0.50 down to $0.30 per 1,000. Prepaid, no subscription; credits never expire. Prices checked 2026-12-19: see https://datafortok.com/pricing for current prices.
+- **2 credits per profile or video**, **1 credit per video** of a profile's video list. Packs: $10 / 20,000 credits ($1.00 per 1,000 profiles or videos), $80 / 200,000 ($0.80 per 1,000), $600 / 2,000,000 ($0.60 per 1,000); profile videos $0.50 down to $0.30 per 1,000 videos. Prepaid, no subscription; credits never expire. Prices checked 2026-12-19: see https://datafortok.com/pricing for current prices.
 - **Charged only when a job succeeds.** A failed job costs nothing.
-- **No data from TikTok** (a deleted video, a username that does not exist, a private account's video) is not an error: the job succeeds with `results: []` and `unavailable.reason` set to `not_found` or `private`, charged as one result.
+- **No data from TikTok** (a deleted video, a username that does not exist, a private account's video) is not an error: the job succeeds with `results: []` and `unavailable.reason` set to `not_found` or `private`, free.
 - **Profile counts are exact; video counts are rounded by TikTok** once large.
 - **Media URLs expire** about 48 hours after the scrape (the sound's URL after about 6 hours). Download what you need to keep.
-- **Rate limits:** 120 job-creating requests and 600 reads per 60 seconds per account. `429` comes with `Retry-After`.
+- **Rate limits:** 120 job-creating requests and 600 reads per 60 seconds per account. `429` comes with `Retry-After`. Live jobs on the real-data endpoints also have a daily limit per account (8,000 a day once the account has bought credits, 100 a day on the free credits alone); past it the API answers `429 daily_limit_reached` until midnight UTC and charges nothing.
 - **Retries are safe** with an `Idempotency-Key` header: the same key within 24 hours returns the original job.
-- **Errors** use one envelope: `{"error": {"code", "message", "details", "requestId"}}` (e.g. `validation_failed`, `unauthenticated`, `insufficient_credits`, `rate_limited`).
+- **Errors** use one envelope: `{"error": {"code", "message", "details", "requestId"}}` (e.g. `validation_failed`, `unauthenticated`, `insufficient_credits`, `rate_limited`, `daily_limit_reached`).
 
 ## Using it from an AI agent
 

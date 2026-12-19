@@ -4,7 +4,7 @@
 
 Connects with the same McpToolset settings as datafortok_agent/agent.py, lists the tools, then
 calls get_account (free) and tiktok_profile for @tiktok. With a sk_test_ key the profile is
-sample data and costs nothing; with a sk_live_ key it is real data and costs 4 credits.
+sample data and costs nothing; with a sk_live_ key it is real data and costs 2 credits.
 Exits non-zero if any step fails.
 """
 

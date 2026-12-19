@@ -3,8 +3,8 @@
 //   export DATAFORTOK_API_KEY=sk_live_...   # or a free sk_test_... key for sample data
 //   node get-profile.mjs tiktok @SomeCreator https://www.tiktok.com/@another
 //
-// Cost: one result per profile (4 credits). A username that does not exist succeeds with no
-// result and unavailable.reason "not_found", charged as one result.
+// Cost: one result per profile (2 credits). A username that does not exist succeeds with no
+// result and unavailable.reason "not_found", free.
 
 import { DataForTok, DataForTokError, firstResult } from "./datafortok.mjs";
 

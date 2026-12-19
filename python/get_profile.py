@@ -4,8 +4,8 @@
     python get_profile.py tiktok
     python get_profile.py tiktok @SomeCreator https://www.tiktok.com/@another --csv profiles.csv
 
-Cost: one result per profile (4 credits). A username that does not exist still succeeds,
-with no result and `unavailable.reason = "not_found"`, and is charged as one result.
+Cost: one result per profile (2 credits). A username that does not exist still succeeds,
+with no result and `unavailable.reason = "not_found"`, and is free.
 """
 
 from __future__ import annotations

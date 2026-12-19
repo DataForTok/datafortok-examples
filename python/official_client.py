@@ -31,7 +31,7 @@ def main() -> int:
         print(f"API error {error.status} {error.code}: {error.message}", file=sys.stderr)
         return 1
 
-    if job["unavailable"]:  # not_found or private: a finished lookup, charged as one result
+    if job["unavailable"]:  # not_found or private: a finished lookup, free
         print(f"@{username}: {job['unavailable']['reason']}")
         return 0
 

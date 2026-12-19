@@ -1,6 +1,6 @@
 # DataForTok with Google ADK (Agent Development Kit)
 
-An [ADK](https://adk.dev) agent that answers questions about public TikTok profiles and videos through the DataForTok remote MCP server (`https://api.datafortok.com/mcp`, Streamable HTTP, `Authorization: Bearer <API key>`).
+An [ADK](https://adk.dev) agent that answers questions about public TikTok profiles, profile videos and videos through the DataForTok remote MCP server (`https://api.datafortok.com/mcp`, Streamable HTTP, `Authorization: Bearer <API key>`).
 
 ## Setup
 
@@ -12,7 +12,7 @@ export DATAFORTOK_API_KEY=sk_test_...     # https://datafortok.com/dashboard/key
 export GOOGLE_API_KEY=...                 # for the Gemini model, as for any ADK agent
 ```
 
-A `sk_test_` key is free and returns sample data; a `sk_live_` key returns real data at 4 credits per result (400 free credits = 100 results once your email is confirmed, no card).
+A `sk_test_` key is free and returns sample data; a `sk_live_` key returns real data at 2 credits per profile or video and 1 credit per video of a profile's video list (200 free credits = 100 results once your email is confirmed, no card).
 
 ## Check the connection (no model needed)
 
@@ -48,6 +48,6 @@ McpToolset(
 )
 ```
 
-The server has eight tools: `tiktok_profile`, `tiktok_video`, `tiktok_comments`, `tiktok_search`, `tiktok_profile_videos`, `get_job`, `list_jobs` and `get_account`. Remove `tool_filter` to give the agent all of them. A scraper tool waits up to 50 seconds for its job; if the job is still running it answers with a job id, and the agent calls `get_job` with it.
+With a live key the server lists six tools: `tiktok_profile`, `tiktok_profile_videos`, `tiktok_video`, `get_job`, `list_jobs` and `get_account` (a `sk_test_` key also lists `tiktok_comments` and `tiktok_search`, which are coming soon and return sample data). Add `tiktok_profile_videos` to `tool_filter` to let the agent read a profile's videos, or remove `tool_filter` to give it every tool the key can use. A scraper tool waits up to 50 seconds for its job; if the job is still running it answers with a job id, and the agent calls `get_job` with it.
 
 Docs: https://datafortok.com/docs/mcp-server

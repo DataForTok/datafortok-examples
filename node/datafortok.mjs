@@ -108,7 +108,7 @@ export class DataForTok {
 
 /**
  * The single result of a profile or video job, or null when TikTok had no data. "No data" is
- * not an error: the job succeeds with no results and `unavailable` set (charged as one result).
+ * not an error: the job succeeds with no results and `unavailable` set (free).
  */
 export function firstResult(job) {
   return job.results?.[0] ?? null;

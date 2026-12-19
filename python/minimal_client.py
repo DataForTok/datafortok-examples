@@ -130,7 +130,7 @@ def first_result(job: dict) -> dict | None:
     """The single result of a profile or video job, or None when TikTok had no data.
 
     "No data" (a missing, banned, deleted or private item) is not an error: the job succeeds
-    with no results and `unavailable` set, and is charged as one result.
+    with no results and `unavailable` set, and is free.
     """
     results = job.get("results") or []
     return results[0] if results else None
