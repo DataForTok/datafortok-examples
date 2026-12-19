@@ -93,7 +93,7 @@ These clients connect to remote servers with OAuth, which the DataForTok server 
 | `get_job` | A job and its results; pass `offset` to read more of a long result | free |
 | `list_jobs` | Your jobs, newest first | free |
 | `get_account` | Credit balance, credits held by running jobs, rate limit | free |
-| `tiktok_comments`, `tiktok_search`, `tiktok_profile_videos` | Comments on a video, keyword search, a profile's videos | 4 credits per result |
+| `tiktok_comments`, `tiktok_search`, `tiktok_profile_videos` | Comments on a video, keyword search, a profile's videos | 1 credit per result (per item of the list) |
 
 How the tools behave:
 

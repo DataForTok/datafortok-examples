@@ -93,8 +93,8 @@ print(video_job["results"][0]["stats"])  # plays, likes, comments, shares, saves
 
 ### Cost and limits
 
-- 4 credits per result; a new account gets 400 free credits (100 results) once the email is confirmed, no card.
-- Credit packs: $10 for 20,000 credits ($2.00 per 1,000 results), $80 for 200,000 ($1.60 per 1,000), $600 for 2,000,000 ($1.20 per 1,000). Prices checked 2026-12-15.
+- 4 credits per profile or video, 1 credit per item of a list (comments, search results, a profile's videos); a new account gets 400 free credits (100 profiles or videos) once the email is confirmed, no card. Credits never expire.
+- Credit packs: $10 for 20,000 credits ($2.00 per 1,000 profiles or videos), $80 for 200,000 ($1.60 per 1,000), $600 for 2,000,000 ($1.20 per 1,000); list items cost $0.50, $0.40 and $0.30 per 1,000. Prices checked 2026-12-19.
 - Failed jobs cost nothing. A username or video TikTok has no data for (deleted, banned, private video) succeeds with no results and is charged as one result.
 - Free `sk_test_` sandbox keys return sample data, so you can build and test without spending credits.
 

@@ -114,7 +114,7 @@ A finished profile job (`200`):
 
 ## Pricing and behaviour
 
-- **4 credits per result** on every endpoint. Packs: $10 / 20,000 credits ($2.00 per 1,000 results), $80 / 200,000 ($1.60 per 1,000), $600 / 2,000,000 ($1.20 per 1,000). Prepaid, no subscription. Prices checked 2026-12-15: see https://datafortok.com/pricing for current prices.
+- **4 credits per profile or video**; the list endpoints, once live, cost **1 credit per item**. Packs: $10 / 20,000 credits ($2.00 per 1,000 profiles or videos), $80 / 200,000 ($1.60 per 1,000), $600 / 2,000,000 ($1.20 per 1,000); list items $0.50 down to $0.30 per 1,000. Prepaid, no subscription; credits never expire. Prices checked 2026-12-19: see https://datafortok.com/pricing for current prices.
 - **Charged only when a job succeeds.** A failed job costs nothing.
 - **No data from TikTok** (a deleted video, a username that does not exist, a private account's video) is not an error: the job succeeds with `results: []` and `unavailable.reason` set to `not_found` or `private`, charged as one result.
 - **Profile counts are exact; video counts are rounded by TikTok** once large.
